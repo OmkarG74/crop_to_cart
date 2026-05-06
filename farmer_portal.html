@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Farmer Portal | Crop2Cart</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="frv.js"></script>
+  <script>
+    function showForm(type) {
+      document.getElementById("loginForm").style.display = (type === 'login') ? "block" : "none";
+      document.getElementById("registerForm").style.display = (type === 'register') ? "block" : "none";
+      document.getElementById("loginBtn").classList.toggle("active", type === 'login');
+      document.getElementById("registerBtn").classList.toggle("active", type === 'register');
+    }
+  </script>
+</head>
+
+<body onload="showForm('login')">
+  <header><h2>Farmer Portal</h2></header>
+  <div class="form-box">
+    <div class="toggle-btns">
+      <button id="loginBtn" onclick="showForm('login')">Login</button>
+      <button id="registerBtn" onclick="showForm('register')">Register</button>
+    </div>
+    <!-- Login Form -->
+    <form id="loginForm" action="farmer_login.php" method="POST" onsubmit="return validateform2()">
+      <h3>Farmer Login</h3>
+      <input type="text" id="el" name="email" placeholder="Email" >
+      <input type="text" id="passwordl" name="password" placeholder="Password" >
+      <button type="submit" name="login">Login</button>
+    </form>
+
+    <!-- Registration Form -->
+    <form id="registerForm" onsubmit="return validateform()" action="farmer_register.php" method="POST">
+      <h3>Farmer Registration</h3>
+      <input type="text" id="f" name="name" placeholder="Full Name">
+      <input type="text" id="e1" name="email" placeholder="Email">
+      <input type="text" id="password" name="password" placeholder="Password" >
+      <input type="text" id="contact_number" name="contact_number" placeholder="Contact Number">
+      <input type="text" id="a1" name="address" placeholder="Address" required >
+      <input type="text" id="fl" name="farm_location" placeholder="Farm Location" required >
+      <input type="text" id="ban" name="bank_account_no" placeholder="Bank Account Number" required >
+      <label><b>Gender:</b></label><br>
+      <div style="display:flex; gap:10px; margin-bottom:10px;">
+      <label><input type="radio" name="Gender" value="Male"> Male</label>
+      <label><input type="radio" name="Gender" value="Female"> Female</label>
+      <label><input type="radio" name="Gender" value="Other"> Other</label>
+      </div>
+      <label><b>Crops Grown:</b></label><br>
+      <div style="display:flex; gap:10px; margin-bottom:10px;">
+      <label><input type="checkbox" name="Cropsgrown" value="Vegetables"> Vegetables</label>
+      <label><input type="checkbox" name="Cropsgrown" value="Fruits"> Fruits</label>
+      <label><input type="checkbox" name="Cropsgrown" value="Grains"> Grains</label>
+      </div>
+      <button type="submit" name="register">Register</button>
+    </form>
+  </div>
+
+<footer style="background-color:#228B22; color:white; padding:20px; text-align:center; margin-top:20px;">
+<p>© 2025 Crop2Cart</p></footer>
+</body>
+</html>
